@@ -7,6 +7,17 @@
   padding: 20px;
 }
 
+
+.session-info {
+
+  font-size: 12px;
+
+  color: #666;
+
+  margin-bottom: 10px;
+}
+
+
 .chat-window {
 
   height: 500px;
@@ -74,6 +85,26 @@ button {
   margin-top: 10px;
 
   padding: 10px 20px;
+
+  cursor: pointer;
+}
+
+.toolbar {
+
+  margin-bottom: 15px;
+}
+
+.new-chat-btn {
+
+  background: #1976d2;
+
+  color: white;
+
+  border: none;
+
+  padding: 10px 15px;
+
+  border-radius: 4px;
 
   cursor: pointer;
 }

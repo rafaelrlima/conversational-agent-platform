@@ -103,6 +103,7 @@ export class App {
       });
   }
 
+ 
   private scrollToBottom(): void {
 
     setTimeout(() => {
@@ -114,5 +115,14 @@ export class App {
       }
 
     }, 50);
+  }
+
+
+  newConversation(): void {
+
+    this.sessionId = crypto.randomUUID();
+
+    this.messages = [];
+
   }
 }

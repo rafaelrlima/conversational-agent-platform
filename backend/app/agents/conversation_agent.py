@@ -3,13 +3,25 @@ from prompts.loader import load_prompt
 from app.services.ollama_service import OllamaService
 
 
+import logging
+
+logging.basicConfig(
+    level=logging.INFO
+)
+
 class ConversationAgent:
 
     def __init__(self):
 
         self.ollama_service = OllamaService()
 
-        self.sessions = {}
+        from app.memory.in_memory_provider import (
+            InMemoryProvider
+        )
+
+        self.memory_provider = (
+            InMemoryProvider()
+        )
 
     def _create_session(self):
 
@@ -28,13 +40,13 @@ class ConversationAgent:
         user_message: str
     ):
 
-        if session_id not in self.sessions:
+        if session_id not in self.memory_provider.sessions:
 
-            self.sessions[session_id] = (
+            self.memory_provider.sessions[session_id] = (
                 self._create_session()
             )
 
-        messages = self.sessions[session_id]
+        messages = self.memory_provider.sessions[session_id]
 
         messages.append(
             {
@@ -54,6 +66,12 @@ class ConversationAgent:
 
         response = self.ollama_service.ask(
             messages
+        )
+
+        logging.info(
+            f"Session={session_id} "
+            f"QuestionLength={len(user_message)} "
+            f"ResponseLength={len(response)}"
         )
 
         messages.append(
