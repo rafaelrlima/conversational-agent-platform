@@ -17,6 +17,7 @@ conversation_agent = ConversationAgent()
 def chat(request: ChatRequest):
 
     response = conversation_agent.chat(
+        request.session_id,
         request.message
     )
     

@@ -38,6 +38,10 @@ export class App {
 
   messages: Message[] = [];
 
+  sessionId =
+  crypto.randomUUID();
+
+
   send(): void {
 
     if (!this.message.trim()) {
@@ -59,7 +63,10 @@ export class App {
     this.scrollToBottom();
 
     this.chatService
-      .sendMessage(question)
+      .sendMessage(
+        this.sessionId,
+        question
+      )
       .subscribe({
 
         next: (result) => {

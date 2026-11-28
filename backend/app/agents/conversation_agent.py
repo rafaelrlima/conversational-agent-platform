@@ -1,5 +1,7 @@
-from app.services.ollama_service import OllamaService
 from prompts.loader import load_prompt
+
+from app.services.ollama_service import OllamaService
+
 
 class ConversationAgent:
 
@@ -7,7 +9,11 @@ class ConversationAgent:
 
         self.ollama_service = OllamaService()
 
-        self.messages = [
+        self.sessions = {}
+
+    def _create_session(self):
+
+        return [
             {
                 "role": "system",
                 "content": load_prompt(
@@ -16,9 +22,21 @@ class ConversationAgent:
             }
         ]
 
-    def chat(self, user_message: str):
+    def chat(
+        self,
+        session_id: str,
+        user_message: str
+    ):
 
-        self.messages.append(
+        if session_id not in self.sessions:
+
+            self.sessions[session_id] = (
+                self._create_session()
+            )
+
+        messages = self.sessions[session_id]
+
+        messages.append(
             {
                 "role": "user",
                 "content": user_message
@@ -27,17 +45,18 @@ class ConversationAgent:
 
         MAX_HISTORY = 20
 
-        if len(self.messages) > MAX_HISTORY:
-            self.messages = (
-                [self.messages[0]]
-                + self.messages[-19:]
+        if len(messages) > MAX_HISTORY:
+
+            messages[:] = (
+                [messages[0]]
+                + messages[-19:]
             )
 
         response = self.ollama_service.ask(
-            self.messages
+            messages
         )
 
-        self.messages.append(
+        messages.append(
             {
                 "role": "assistant",
                 "content": response
