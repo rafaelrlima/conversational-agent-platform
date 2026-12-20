@@ -23,3 +23,29 @@ services:
 
     depends_on:
       - backend
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: eadip-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: eadip
+      POSTGRES_USER: eadip_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/database/init:/docker-entrypoint-initdb.d:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eadip_admin -d eadip"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
