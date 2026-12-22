@@ -1,5 +1,4 @@
 services:
-
   backend:
     build:
       context: ./backend
@@ -7,7 +6,7 @@ services:
     container_name: cap-backend
 
     environment:
-      - OLLAMA_HOST=http://host.docker.internal:11434
+      OLLAMA_HOST: http://host.docker.internal:11434
 
     ports:
       - "8000:8000"
@@ -26,7 +25,9 @@ services:
 
   postgres:
     image: postgres:17-alpine
+
     container_name: eadip-postgres
+
     restart: unless-stopped
 
     environment:
