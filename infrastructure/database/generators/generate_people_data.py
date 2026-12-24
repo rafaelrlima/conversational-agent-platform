@@ -45,10 +45,12 @@ def generate(output_dir, seed, employee_count):
     output_dir.mkdir(parents=True, exist_ok=True)
     departments = [dict(department_code=f'DEP{i:02d}', department_name=name, active='true')
                    for i, name in enumerate(DEPARTMENT_NAMES, 1)]
-    roles = [dict(role_code=f'ROLE{i:02d}', role_name=f'{specialty} Level {level}', job_level=level)
+    roles = [dict(role_code=f'ROLE{i * 5 + level:02d}', role_name=f'{specialty} Level {level}', job_level=level)
              for i, specialty in enumerate(['Analyst','Specialist','Engineer','Coordinator','Manager','Consultant','Architect','Director'], 0)
              for level in range(1, 6)]
     assert len(roles) == 40
+    assert len({r['role_code'] for r in roles}) == 40
+    assert len({d['department_code'] for d in departments}) == len(departments)
     employees, assignments, compensation = [], [], []
     for i in range(1, employee_count + 1):
         code = f'EMP{i:05d}'

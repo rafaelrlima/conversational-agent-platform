@@ -35,3 +35,7 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.bak
+
+# Generated synthetic datasets
+infrastructure/database/seeds/generated/
+infrastructure/database/generators/*.zip
