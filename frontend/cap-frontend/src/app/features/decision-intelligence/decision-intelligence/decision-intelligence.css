@@ -1,0 +1,180 @@
+.decision-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  max-width: 1600px;
+  margin: 24px auto;
+  padding: 24px;
+  min-height: calc(100vh - 120px);
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.analytics-dashboard {
+  min-width: 0;
+}
+
+.dashboard-header {
+  margin-bottom: 24px;
+}
+
+.dashboard-header h1 {
+  font-size: 30px;
+  color: #0f172a;
+}
+
+.dashboard-header p {
+  color: #64748b;
+}
+
+.answer-card,
+.metric-card,
+.departments-card,
+.empty-state {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.metric-card span {
+  display: block;
+  color: #64748b;
+}
+
+.metric-card strong {
+  display: block;
+  font-size: 40px;
+  color: #0f172a;
+  margin: 12px 0;
+}
+
+.department-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) 50px;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.department-row span {
+  font-size: 13px;
+}
+
+.bar-track {
+  height: 16px;
+  background: #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 8px;
+}
+
+.analytics-chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 600px;
+  max-height: calc(100vh - 100px);
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.chat-header {
+  padding: 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.chat-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.chat-header p {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.chat-message {
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: #f1f5f9;
+}
+
+.chat-message.user {
+  background: #dbeafe;
+}
+
+.chat-message p {
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+
+.chat-input {
+  padding: 16px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.chat-input textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.chat-input button {
+  margin-top: 12px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+}
+
+.chat-input button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.thinking {
+  color: #64748b;
+  font-style: italic;
+}
+
+.data-source {
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .decision-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-chat {
+    min-height: 450px;
+    max-height: 650px;
+  }
+
+  .department-row {
+    grid-template-columns: 110px minmax(0, 1fr) 45px;
+  }
+}

@@ -1,6 +1,7 @@
 import {
   Component,
   ChangeDetectorRef,
+  AfterViewInit,
   inject,
   ElementRef,
   ViewChild
@@ -8,6 +9,11 @@ import {
 
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+
+import {
+  Router,
+  RouterOutlet
+} from '@angular/router';
 
 import { ChatService } from './chat.service';
 
@@ -18,12 +24,17 @@ import { Message } from './models/message.model';
   standalone: true,
   imports: [
     CommonModule,
-    FormsModule
+    FormsModule,
+    RouterOutlet
   ],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
+export class App implements AfterViewInit {
+
+  ngAfterViewInit(): void {
+    this.cdr.detectChanges();
+  }
 
   @ViewChild('chatWindow')
   chatWindow!: ElementRef;
@@ -32,15 +43,15 @@ export class App {
 
   private cdr = inject(ChangeDetectorRef);
 
+  readonly router = inject(Router);
+
   message = '';
 
   loading = false;
 
   messages: Message[] = [];
 
-  sessionId =
-  crypto.randomUUID();
-
+  sessionId = crypto.randomUUID();
 
   send(): void {
 
@@ -103,7 +114,6 @@ export class App {
       });
   }
 
- 
   private scrollToBottom(): void {
 
     setTimeout(() => {
@@ -117,12 +127,10 @@ export class App {
     }, 50);
   }
 
-
   newConversation(): void {
 
     this.sessionId = crypto.randomUUID();
 
     this.messages = [];
-
   }
 }

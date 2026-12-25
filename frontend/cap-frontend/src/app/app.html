@@ -1,73 +1,91 @@
+<nav class="platform-navigation">
 
-<div class="container">
-  <p class="session-info">
+  <a href="/">
+    Conversational Agent
+  </a>
 
-    Session:
-    {{ sessionId }}
+  <a href="/decision-intelligence">
+    Decision Intelligence
+  </a>
 
-  </p>
-  <h1>
-    Conversational Agent Platform
-  </h1>
-
+</nav>
 
 
-  <div class="toolbar">
+@if (router.url === '/decision-intelligence') {
 
-    <button
-      class="new-chat-btn"
-      (click)="newConversation()">
+  <router-outlet />
 
-      ➕ New Chat
+} @else {
 
+  <div class="container">
+
+    <p class="session-info">
+      Session:
+      {{ sessionId }}
+    </p>
+
+    <h1>
+      Conversational Agent Platform
+    </h1>
+
+    <div class="toolbar">
+
+      <button
+        class="new-chat-btn"
+        (click)="newConversation()">
+
+        ➕ New Chat
+
+      </button>
+
+    </div>
+
+    <div class="chat-window" #chatWindow>
+
+      @for (message of messages; track $index) {
+
+        <div
+          class="message"
+          [class.user]="message.role === 'user'"
+          [class.assistant]="message.role === 'assistant'">
+
+          <strong>
+            {{
+              message.role === 'user'
+                ? 'You'
+                : 'Assistant'
+            }}
+          </strong>
+
+          <p>
+            {{ message.content }}
+          </p>
+
+        </div>
+
+      }
+
+      @if (loading) {
+
+        <div class="thinking">
+          🤖 Thinking...
+        </div>
+
+      }
+
+    </div>
+
+    <textarea
+      [(ngModel)]="message"
+      (keydown.enter)="send(); $event.preventDefault()"
+      rows="4"
+      placeholder="Type your message">
+    </textarea>
+
+    <button (click)="send()">
+      Send
     </button>
 
   </div>
 
-  <div class="chat-window" #chatWindow>
-
-    @for(message of messages; track $index) {
-
-      <div
-        class="message"
-        [class.user]="message.role === 'user'"
-        [class.assistant]="message.role === 'assistant'">
-
-        <strong>
-
-          {{
-            message.role === 'user'
-              ? 'You'
-              : 'Assistant'
-          }}
-
-        </strong>
-
-        <p>{{ message.content }}</p>
-
-      </div>
-
-    }
-
-    @if (loading) {
-
-      <div class="thinking">
-        🤖 Thinking...
-      </div>
-
-    }
-
-  </div>
-
-  <textarea
-    [(ngModel)]="message"
-    (keydown.enter)="send(); $event.preventDefault()"
-    rows="4"
-    placeholder="Type your message">
-  </textarea>
-
-  <button (click)="send()">
-    Send
-  </button>
-
-</div>
+}
