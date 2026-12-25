@@ -7,9 +7,17 @@ services:
 
     environment:
       OLLAMA_HOST: http://host.docker.internal:11434
+      ANALYTICS_DB_HOST: postgres
+      ANALYTICS_DB_PORT: "5432"
+      ANALYTICS_DB_NAME: eadip
+      ANALYTICS_DB_USER: cap_analytics_app
+      ANALYTICS_DB_PASSWORD: ${ANALYTICS_DB_PASSWORD:?ANALYTICS_DB_PASSWORD is required}
+
 
     ports:
       - "8000:8000"
+
+    
 
   frontend:
     build:
