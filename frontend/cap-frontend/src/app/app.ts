@@ -4,7 +4,8 @@ import {
   AfterViewInit,
   inject,
   ElementRef,
-  ViewChild
+  ViewChild,
+  OnDestroy
 } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
@@ -12,8 +13,12 @@ import { FormsModule } from '@angular/forms';
 
 import {
   Router,
-  RouterOutlet
+  RouterOutlet,
+  RouterLink,
+  NavigationEnd
 } from '@angular/router';
+
+import { filter, Subscription } from 'rxjs';
 
 import { ChatService } from './chat.service';
 
@@ -25,25 +30,26 @@ import { Message } from './models/message.model';
   imports: [
     CommonModule,
     FormsModule,
-    RouterOutlet
+    RouterOutlet,
+    RouterLink
   ],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App implements AfterViewInit {
-
-  ngAfterViewInit(): void {
-    this.cdr.detectChanges();
-  }
+export class App implements AfterViewInit, OnDestroy {
 
   @ViewChild('chatWindow')
   chatWindow!: ElementRef;
 
-  private chatService = inject(ChatService);
+  private readonly chatService = inject(ChatService);
 
-  private cdr = inject(ChangeDetectorRef);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   readonly router = inject(Router);
+
+  private routerSubscription: Subscription;
+
+  isDecisionIntelligence = false;
 
   message = '';
 
@@ -53,9 +59,40 @@ export class App implements AfterViewInit {
 
   sessionId = crypto.randomUUID();
 
+  constructor() {
+
+    this.isDecisionIntelligence =
+      this.router.url.startsWith('/decision-intelligence');
+
+    this.routerSubscription = this.router.events
+      .pipe(
+        filter(
+          (event): event is NavigationEnd =>
+            event instanceof NavigationEnd
+        )
+      )
+      .subscribe(event => {
+
+        this.isDecisionIntelligence =
+          event.urlAfterRedirects.startsWith(
+            '/decision-intelligence'
+          );
+
+        this.cdr.detectChanges();
+      });
+  }
+
+  ngAfterViewInit(): void {
+    this.cdr.detectChanges();
+  }
+
+  ngOnDestroy(): void {
+    this.routerSubscription.unsubscribe();
+  }
+
   send(): void {
 
-    if (!this.message.trim()) {
+    if (!this.message.trim() || this.loading) {
       return;
     }
 
@@ -70,6 +107,8 @@ export class App implements AfterViewInit {
     this.message = '';
 
     this.loading = true;
+
+    this.cdr.detectChanges();
 
     this.scrollToBottom();
 
@@ -97,7 +136,10 @@ export class App implements AfterViewInit {
 
         error: (error) => {
 
-          console.error(error);
+          console.error(
+            'Conversational Agent error:',
+            error
+          );
 
           this.messages.push({
             role: 'assistant',

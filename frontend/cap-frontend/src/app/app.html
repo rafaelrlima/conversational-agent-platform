@@ -1,78 +1,53 @@
 <nav class="platform-navigation">
-
-  <a href="/">
+  <a routerLink="/">
     Conversational Agent
   </a>
 
-  <a href="/decision-intelligence">
+  <a routerLink="/decision-intelligence">
     Decision Intelligence
   </a>
-
 </nav>
 
+<router-outlet></router-outlet>
 
-@if (router.url === '/decision-intelligence') {
-
-  <router-outlet />
-
-} @else {
-
+@if (!isDecisionIntelligence) {
   <div class="container">
 
     <p class="session-info">
-      Session:
-      {{ sessionId }}
+      Session: {{ sessionId }}
     </p>
 
-    <h1>
-      Conversational Agent Platform
-    </h1>
+    <h1>Conversational Agent Platform</h1>
 
     <div class="toolbar">
-
       <button
         class="new-chat-btn"
+        type="button"
         (click)="newConversation()">
-
-        ➕ New Chat
-
+        New Chat
       </button>
-
     </div>
 
     <div class="chat-window" #chatWindow>
-
       @for (message of messages; track $index) {
-
         <div
           class="message"
           [class.user]="message.role === 'user'"
           [class.assistant]="message.role === 'assistant'">
 
           <strong>
-            {{
-              message.role === 'user'
-                ? 'You'
-                : 'Assistant'
-            }}
+            {{ message.role === 'user' ? 'You' : 'Assistant' }}
           </strong>
 
-          <p>
-            {{ message.content }}
-          </p>
-
+          <p>{{ message.content }}</p>
         </div>
-
       }
 
       @if (loading) {
-
         <div class="thinking">
-          🤖 Thinking...
+          Thinking...
         </div>
-
       }
-
     </div>
 
     <textarea
@@ -82,10 +57,9 @@
       placeholder="Type your message">
     </textarea>
 
-    <button (click)="send()">
+    <button type="button" (click)="send()">
       Send
     </button>
 
   </div>
-
 }
