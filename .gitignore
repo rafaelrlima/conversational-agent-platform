@@ -39,3 +39,6 @@ Thumbs.db
 # Generated synthetic datasets
 infrastructure/database/seeds/generated/
 infrastructure/database/generators/*.zip
+
+__pycache__/
+*.pyc
