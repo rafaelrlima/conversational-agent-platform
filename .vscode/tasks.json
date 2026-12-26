@@ -3,31 +3,58 @@
   "tasks": [
     {
       "label": "CAP Backend",
-      "type": "shell",
-      "command": ".\\.venv\\Scripts\\Activate.ps1; uvicorn main:app --reload",
+      "type": "process",
+      "command": "${workspaceFolder}\\backend\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "uvicorn",
+        "main:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000",
+        "--reload"
+      ],
       "options": {
-        "cwd": "${workspaceFolder}/backend"
+        "cwd": "${workspaceFolder}\\backend"
       },
+      "isBackground": true,
+      "problemMatcher": [],
       "presentation": {
+        "reveal": "always",
         "panel": "dedicated",
-        "group": "backend",
-        "reveal": "always"
-      },
-      "problemMatcher": []
+        "focus": false
+      }
     },
     {
       "label": "CAP Frontend",
       "type": "shell",
-      "command": "npm start",
+      "command": "npm run start -- --host 127.0.0.1 --port 4200",
       "options": {
-        "cwd": "${workspaceFolder}/frontend/cap-frontend"
+        "cwd": "${workspaceFolder}\\frontend\\cap-frontend"
       },
+      "isBackground": true,
+      "problemMatcher": [],
       "presentation": {
+        "reveal": "always",
         "panel": "dedicated",
-        "group": "frontend",
-        "reveal": "always"
+        "focus": false
+      }
+    },
+    {
+      "label": "CAP Auto Start",
+      "dependsOn": [
+        "CAP Backend",
+        "CAP Frontend"
+      ],
+      "dependsOrder": "parallel",
+      "runOptions": {
+        "runOn": "folderOpen"
       },
-      "problemMatcher": []
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent"
+      }
     }
   ]
 }
