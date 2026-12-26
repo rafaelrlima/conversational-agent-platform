@@ -14,6 +14,14 @@ export interface TurnoverDepartment {
   turnover_pct: number;
 }
 
+export interface SalaryDepartment {
+  department_code: string;
+  department_name: string;
+  employees_with_salary: number;
+  monthly_salary_run_rate_brl: number;
+  average_monthly_salary_brl: number;
+}
+
 export interface AnalyticsVisualization {
   type: string;
   x: string;
@@ -22,9 +30,13 @@ export interface AnalyticsVisualization {
 
 export interface AnalyticsResponse {
   answer: string;
-  metric: 'headcount' | 'turnover' | null;
+  metric: 'headcount' | 'turnover' | 'salary_analysis' | null;
   period: string | null;
   source: string | null;
-  data: HeadcountDepartment[] | TurnoverDepartment[];
+  data:
+  | HeadcountDepartment[]
+  | TurnoverDepartment[]
+  | SalaryDepartment[];
   visualization: AnalyticsVisualization | null;
 }
+

@@ -13,13 +13,15 @@ from .prompts import ANALYTICS_SYSTEM_PROMPT
 
 from .analytics_tools import (
     get_headcount_tool,
-    get_turnover_tool
+    get_turnover_tool,
+    get_salary_analysis_tool,
 )
 
 
 TOOLS = {
     "get_headcount_tool": get_headcount_tool,
-    "get_turnover_tool": get_turnover_tool
+    "get_turnover_tool": get_turnover_tool,
+    "get_salary_analysis_tool": get_salary_analysis_tool,
 }
 
 def normalize_question(question: str) -> str:
@@ -56,6 +58,25 @@ def detect_intent(question: str) -> str | None:
         for term in financial_terms
     ):
         return None
+
+    salary_terms = [
+        "salario",
+        "salarios",
+        "remuneracao",
+        "remuneracoes",
+        "folha salarial",
+        "folha de pagamento",
+        "salary",
+        "payroll",
+        "compensation",
+    ]
+
+    if any(
+        term in normalized
+        for term in salary_terms
+    ):
+        return "get_salary_analysis_tool"
+
 
     if any(
         term in normalized
@@ -178,6 +199,23 @@ def ask_analytics(question: str) -> dict:
             "type": "bar",
             "x": "department_name",
             "y": "turnover_pct"
+        }
+
+    elif metric == "salary_analysis":
+
+        answer = (
+            f"Em {result['period']}, "
+            f"a remuneração média mensal foi de "
+            f"R$ {result['weighted_average_salary_brl']:,.2f}, "
+            f"considerando {result['total_employees']} funcionários. "
+            f"A remuneração mensal agregada foi de "
+            f"R$ {result['total_monthly_salary_brl']:,.2f}."
+        )
+
+        visualization = {
+            "type": "bar",
+            "x": "department_name",
+            "y": "average_monthly_salary_brl"
         }
 
     else:

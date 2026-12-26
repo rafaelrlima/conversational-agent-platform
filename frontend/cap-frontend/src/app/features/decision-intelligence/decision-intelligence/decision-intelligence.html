@@ -106,6 +106,84 @@
 
       }
 
+      @if (result.metric === 'salary_analysis') {
+
+        <div class="salary-summary">
+
+          <div class="metric-card">
+
+            <span>Average Monthly Salary</span>
+
+            <strong>
+              {{ weightedAverageSalary | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+            </strong>
+
+          </div>
+
+          <div class="metric-card">
+
+            <span>Monthly Salary Run Rate</span>
+
+            <strong>
+              {{ totalMonthlySalary | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+            </strong>
+
+          </div>
+
+          <div class="metric-card">
+
+            <span>Employees with Salary</span>
+
+            <strong>
+              {{ totalSalaryEmployees | number }}
+            </strong>
+
+          </div>
+
+        </div>
+
+        <div class="departments-card">
+
+          <h2>Average Monthly Salary by Department</h2>
+
+          @for (
+            department of salaryData;
+            track department.department_code
+          ) {
+
+            <div class="department-row">
+
+              <span>
+                {{ department.department_name }}
+              </span>
+
+              <div class="bar-track">
+
+                <div
+                  class="bar-fill salary-bar"
+                  [style.width.%]="
+                    salaryBarWidth(department.average_monthly_salary_brl)
+                  ">
+                </div>
+
+              </div>
+
+              <strong>
+                {{
+                  department.average_monthly_salary_brl
+                    | currency:'BRL':'symbol':'1.2-2':'pt-BR'
+                }}
+              </strong>
+
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+
       <footer class="data-source">
 
         <p>Source: {{ result.source }}</p>

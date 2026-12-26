@@ -11,12 +11,15 @@ from pydantic import BaseModel, Field
 from .schemas import (
     HeadcountResponse,
     TurnoverResponse,
+    SalaryAnalysisResponse,
 )
 
 from .service import (
     get_headcount,
     get_turnover,
+    get_salary_analysis,
 )
+
 
 from .agent import ask_analytics
 
@@ -113,6 +116,37 @@ def turnover(
             status_code=503,
             detail="Analytics database unavailable"
         ) from exc
+
+
+@router.get(
+    "/salary",
+    response_model=SalaryAnalysisResponse
+)
+def salary(
+    month: str = Query(
+        default="2026-10",
+        description="YYYY-MM"
+    )
+):
+
+    start = validate_month(month)
+
+    try:
+        return get_salary_analysis(start)
+
+    except LookupError as exc:
+        raise HTTPException(
+            status_code=404,
+            detail=str(exc)
+        ) from exc
+
+    except (DatabaseError, RuntimeError, ValueError) as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Analytics database unavailable"
+        ) from exc
+
+
 
 
 class AnalyticsQuestion(BaseModel):

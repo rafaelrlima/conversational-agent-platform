@@ -12,7 +12,8 @@ import { DecisionIntelligenceService } from '../services/decision-intelligence.s
 import {
   AnalyticsResponse,
   HeadcountDepartment,
-  TurnoverDepartment
+  TurnoverDepartment,
+  SalaryDepartment
 } from '../../../models/analytics-response.model';
 
 interface AnalyticsMessage {
@@ -116,6 +117,15 @@ export class DecisionIntelligence {
     return this.result.data as TurnoverDepartment[];
   }
 
+  get salaryData(): SalaryDepartment[] {
+
+    if (this.result?.metric !== 'salary_analysis') {
+      return [];
+    }
+
+    return this.result.data as SalaryDepartment[];
+  }
+
   get totalHeadcount(): number {
 
     return this.headcountData.reduce(
@@ -143,6 +153,50 @@ export class DecisionIntelligence {
       )
     );
   }
+
+  get totalSalaryEmployees(): number {
+
+    return this.salaryData.reduce(
+      (total, department) =>
+        total + department.employees_with_salary,
+      0
+    );
+  }
+
+  get totalMonthlySalary(): number {
+
+    return this.salaryData.reduce(
+      (total, department) =>
+        total + department.monthly_salary_run_rate_brl,
+      0
+    );
+  }
+
+  get weightedAverageSalary(): number {
+
+    return this.totalSalaryEmployees > 0
+      ? this.totalMonthlySalary / this.totalSalaryEmployees
+      : 0;
+  }
+
+  get maxAverageSalary(): number {
+
+    return Math.max(
+      0,
+      ...this.salaryData.map(
+        department => department.average_monthly_salary_brl
+      )
+    );
+  }
+
+  salaryBarWidth(value: number): number {
+
+    return this.maxAverageSalary > 0
+      ? value / this.maxAverageSalary * 100
+      : 0;
+  }
+
+
 
   headcountBarWidth(value: number): number {
 

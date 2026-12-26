@@ -36,3 +36,23 @@ class TurnoverResponse(BaseModel):
     source: str
     synthetic_data: bool
     data: list[DepartmentTurnover]
+
+
+class DepartmentSalary(BaseModel):
+    department_code: str
+    department_name: str
+    employees_with_salary: int
+    monthly_salary_run_rate_brl: float
+    average_monthly_salary_brl: float
+
+
+class SalaryAnalysisResponse(BaseModel):
+    metric: str
+    period: str
+    reference_date: date
+    total_employees: int
+    total_monthly_salary_brl: float
+    weighted_average_salary_brl: float
+    source: str
+    synthetic_data: bool
+    data: list[DepartmentSalary]

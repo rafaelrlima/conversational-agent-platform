@@ -5,7 +5,11 @@ from datetime import date
 
 from langchain_core.tools import tool
 
-from .service import get_headcount, get_turnover
+from .service import (
+    get_headcount,
+    get_turnover,
+    get_salary_analysis,
+)
 
 
 MONTHS = {
@@ -122,5 +126,34 @@ def get_turnover_tool(month: str) -> dict:
         )
 
     result = get_turnover(reference_month)
+
+    return result.model_dump(mode="json")
+
+@tool
+def get_salary_analysis_tool(month: str) -> dict:
+    """
+    Retrieve monthly salary analytics by department.
+
+    Use this tool for:
+    - Average monthly salary.
+    - Monthly salary run rate.
+    - Salary comparisons between departments.
+
+    The month must use YYYY-MM.
+    Example: 2026-10.
+    """
+
+    reference_month = parse_month(month)
+
+    if not (
+        date(2024, 11, 1)
+        <= reference_month
+        <= date(2026, 10, 1)
+    ):
+        raise ValueError(
+            "Period outside the available synthetic dataset."
+        )
+
+    result = get_salary_analysis(reference_month)
 
     return result.model_dump(mode="json")
