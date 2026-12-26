@@ -27,7 +27,7 @@
           <h2>Headcount by Department</h2>
 
           @for (
-            department of result.data;
+            department of headcountData;
             track department.department_code
           ) {
 
@@ -39,9 +39,7 @@
                 <div
                   class="bar-fill"
                   [style.width.%]="
-                    totalHeadcount > 0
-                      ? department.headcount / totalHeadcount * 100
-                      : 0
+                    headcountBarWidth(department.headcount)
                   ">
                 </div>
               </div>
@@ -56,19 +54,77 @@
 
       }
 
+      @if (result.metric === 'turnover') {
+
+        <div class="metric-card">
+
+          <span>Total Terminations</span>
+
+          <strong>
+            {{ totalTerminations | number }}
+          </strong>
+
+          <small>
+            Reporting period: {{ result.period }}
+          </small>
+
+        </div>
+
+        <div class="departments-card">
+
+          <h2>Turnover by Department</h2>
+
+          @for (
+            department of turnoverData;
+            track department.department_code
+          ) {
+
+            <div class="department-row">
+
+              <span>
+                {{ department.department_name }}
+              </span>
+
+              <div class="bar-track">
+                <div
+                  class="bar-fill turnover-bar"
+                  [style.width.%]="
+                    turnoverBarWidth(department.turnover_pct)
+                  ">
+                </div>
+              </div>
+
+              <strong>
+                {{ department.turnover_pct | number:'1.2-2' }}%
+              </strong>
+
+            </div>
+
+          }
+
+        </div>
+
+      }
+
       <footer class="data-source">
-        Source: {{ result.source }} |
-        Period: {{ result.period }} |
-        Synthetic dataset
+
+        <p>Source: {{ result.source }}</p>
+        <p>Period: {{ result.period }}</p>
+        <p>Synthetic enterprise dataset</p>
+
       </footer>
 
     } @else {
 
       <div class="empty-state">
+
         <h2>Welcome to Decision Intelligence</h2>
+
         <p>
-          Ask your analytics assistant a question to generate insights.
+          Ask your analytics assistant a question
+          to generate insights.
         </p>
+
       </div>
 
     }
@@ -114,7 +170,7 @@
       <textarea
         [(ngModel)]="question"
         rows="3"
-        placeholder="Ask about headcount, departments..."
+        placeholder="Ask about headcount or turnover..."
         (keydown.enter)="ask(); $event.preventDefault()">
       </textarea>
 

@@ -4,6 +4,16 @@ export interface HeadcountDepartment {
   headcount: number;
 }
 
+export interface TurnoverDepartment {
+  department_code: string;
+  department_name: string;
+  opening_headcount: number;
+  closing_headcount: number;
+  terminations: number;
+  average_headcount: number;
+  turnover_pct: number;
+}
+
 export interface AnalyticsVisualization {
   type: string;
   x: string;
@@ -12,9 +22,9 @@ export interface AnalyticsVisualization {
 
 export interface AnalyticsResponse {
   answer: string;
-  metric: string | null;
+  metric: 'headcount' | 'turnover' | null;
   period: string | null;
   source: string | null;
-  data: HeadcountDepartment[];
+  data: HeadcountDepartment[] | TurnoverDepartment[];
   visualization: AnalyticsVisualization | null;
 }

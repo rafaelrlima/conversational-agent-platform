@@ -11,7 +11,8 @@ import { DecisionIntelligenceService } from '../services/decision-intelligence.s
 
 import {
   AnalyticsResponse,
-  HeadcountDepartment
+  HeadcountDepartment,
+  TurnoverDepartment
 } from '../../../models/analytics-response.model';
 
 interface AnalyticsMessage {
@@ -97,12 +98,68 @@ export class DecisionIntelligence {
     });
   }
 
+  get headcountData(): HeadcountDepartment[] {
+
+    if (this.result?.metric !== 'headcount') {
+      return [];
+    }
+
+    return this.result.data as HeadcountDepartment[];
+  }
+
+  get turnoverData(): TurnoverDepartment[] {
+
+    if (this.result?.metric !== 'turnover') {
+      return [];
+    }
+
+    return this.result.data as TurnoverDepartment[];
+  }
+
   get totalHeadcount(): number {
 
-    return this.result?.data.reduce(
-      (total: number, department: HeadcountDepartment) =>
+    return this.headcountData.reduce(
+      (total, department) =>
         total + department.headcount,
       0
-    ) ?? 0;
+    );
+  }
+
+  get totalTerminations(): number {
+
+    return this.turnoverData.reduce(
+      (total, department) =>
+        total + department.terminations,
+      0
+    );
+  }
+
+  get maxTurnover(): number {
+
+    return Math.max(
+      0,
+      ...this.turnoverData.map(
+        department => department.turnover_pct
+      )
+    );
+  }
+
+  headcountBarWidth(value: number): number {
+
+    const max = Math.max(
+      0,
+      ...this.headcountData.map(
+        department => department.headcount
+      )
+    );
+
+    return max > 0 ? value / max * 100 : 0;
+  }
+
+  turnoverBarWidth(value: number): number {
+
+    return this.maxTurnover > 0
+      ? value / this.maxTurnover * 100
+      : 0;
   }
 }

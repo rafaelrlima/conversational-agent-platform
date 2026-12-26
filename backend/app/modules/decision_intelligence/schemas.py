@@ -16,3 +16,23 @@ class HeadcountResponse(BaseModel):
     source: str
     synthetic_data: bool
     data: list[DepartmentHeadcount]
+
+
+class DepartmentTurnover(BaseModel):
+    department_code: str
+    department_name: str
+    opening_headcount: int
+    closing_headcount: int
+    terminations: int
+    average_headcount: float
+    turnover_pct: float
+
+
+class TurnoverResponse(BaseModel):
+    metric: str
+    period: str
+    reference_date: date
+    total_terminations: int
+    source: str
+    synthetic_data: bool
+    data: list[DepartmentTurnover]

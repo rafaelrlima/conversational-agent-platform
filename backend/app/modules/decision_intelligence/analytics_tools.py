@@ -5,7 +5,7 @@ from datetime import date
 
 from langchain_core.tools import tool
 
-from .service import get_headcount
+from .service import get_headcount, get_turnover
 
 
 MONTHS = {
@@ -98,5 +98,29 @@ def get_headcount_tool(month: str) -> dict:
         )
 
     result = get_headcount(reference_month)
+
+    return result.model_dump(mode="json")
+
+@tool
+def get_turnover_tool(month: str) -> dict:
+    """
+    Retrieve employee turnover and termination metrics
+    by department for a reporting month.
+
+    Use YYYY-MM format, for example 2026-10.
+    """
+
+    reference_month = parse_month(month)
+
+    if not (
+        date(2024, 11, 1)
+        <= reference_month
+        <= date(2026, 10, 1)
+    ):
+        raise ValueError(
+            "Period outside the available synthetic dataset."
+        )
+
+    result = get_turnover(reference_month)
 
     return result.model_dump(mode="json")
